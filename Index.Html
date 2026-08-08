@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Fiji Campus Bus & Weather Dashboard</title>
+
+    <style>
+        /* Basic page styling */
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #eaf6ff;
+            margin: 0;
+            padding: 30px;
+            text-align: center;
+        }
+
+        /* Main dashboard container */
+        .dashboard {
+            max-width: 550px;
+            margin: auto;
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Main heading */
+        h1 {
+            color: #0066cc;
+        }
+
+        h2 {
+            color: #333;
+        }
+
+        /* Input field styling */
+        input {
+            width: 80%;
+            padding: 12px;
+            margin: 10px 0;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 8px;
+        }
+
+        /* Button styling */
+        button {
+            background-color: #0077cc;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            font-size: 16px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        /* Button hover effect */
+        button:hover {
+            background-color: #005fa3;
+        }
+
+        /* Result box styling */
+        .box {
+            margin-top: 20px;
+            padding: 18px;
+            background-color: #f2f8fc;
+            border-radius: 10px;
+            font-size: 17px;
+        }
+
+        /* Error message styling */
+        .error {
+            color: red;
+            font-weight: bold;
+        }
+
+        /* Weather section styling */
+        .weather {
+            background-color: #fff3cd;
+            text-align: left;
+        }
+
+        /* Individual weather information boxes */
+        .weather-info {
+            padding: 10px;
+            margin: 8px 0;
+            background-color: white;
+            border-radius: 8px;
+        }
+
+        /* Footer styling */
+        .footer {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #666;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Main Dashboard Container -->
+    <div class="dashboard">
+
+        <h1>🚌 Fiji Campus Bus & Weather Dashboard 🌦️</h1>
+
+        <p>Enter your bus fare budget in FJD:</p>
+
+        <!-- Budget input field -->
+        <input
+            type="number"
+            id="budget"
+            placeholder="Enter budget in FJD"
+            step="0.01"
+        >
+
+        <br>
+
+        <!-- Button that runs the JavaScript function -->
+        <button onclick="calculateRides()">
+            Calculate Bus Rides
+        </button>
+
+        <!-- Area where the result or error message will appear -->
+        <div class="box" id="result">
+            Your affordable bus rides will appear here.
+        </div>
+
+        <!-- Weather information for Nadi, Fiji -->
+        <div class="box weather">
+
+            <h2>🌤️ Today's Weather in Nadi, Fiji</h2>
+
+            <div class="weather-info">
+                🌤️ <strong>Condition:</strong>
+                Partly cloudy with warm tropical conditions.
+            </div>
+
+            <div class="weather-info">
+                🌡️ <strong>Temperature:</strong>
+                28°C
+            </div>
+
+            <div class="weather-info">
+                💧 <strong>Humidity:</strong>
+                75%
+            </div>
+
+            <div class="weather-info">
+                🌧️ <strong>Chance of Rain:</strong>
+                30%
+            </div>
+
+            <div class="weather-info">
+                🧴 <strong>Travel Advice:</strong>
+                Stay hydrated and carry a light umbrella in case of showers.
+            </div>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            Fiji Campus Bus & Weather Dashboard | Nadi, Fiji
+        </div>
+
+    </div>
+
+
+    <script>
+
+        /*
+         This function calculates how many bus rides
+         a student can afford based on their budget.
+
+         Each bus ride costs $1.50 FJD.
+        */
+        function calculateRides() {
+
+            // Get the value entered in the budget input box
+            let budgetInput = document.getElementById("budget").value;
+
+            // Convert the input value into a number
+            let budget = Number(budgetInput);
+
+            // Set the cost of one bus ride
+            const busFare = 1.50;
+
+            /*
+             Check if the input is empty, zero,
+             negative, or not a valid number.
+            */
+            if (budgetInput === "" || budget <= 0 || isNaN(budget)) {
+
+                // Display a red error message
+                document.getElementById("result").innerHTML =
+                    '<span class="error">Please enter a valid positive dollar amount.</span>';
+
+            } else {
+
+                /*
+                 Calculate the number of complete bus rides
+                 the student can afford.
+                */
+                let rides = Math.floor(budget / busFare);
+
+                /*
+                 Calculate the remaining money after paying
+                 for the maximum number of bus rides.
+                */
+                let remaining = budget - (rides * busFare);
+
+                // Display the successful calculation result
+                document.getElementById("result").innerHTML =
+                    "With <strong>$" + budget.toFixed(2) +
+                    " FJD</strong>, you can afford <strong>" +
+                    rides + "</strong> bus ride(s). 🚌<br><br>" +
+                    "💰 Remaining balance: <strong>$" +
+                    remaining.toFixed(2) +
+                    " FJD</strong>";
+            }
+        }
+
+    </script>
+
+</body>
+</html>
